@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELA Paper Trading – Download für Windows</title>
+  <meta name="description" content="Lade VELA Paper Trading für Windows herunter. Übe Trading mit Spielgeld, Live-Kursen, Chart, News und AI Trading.">
+  <link rel="icon" href="icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      color: #e8eef6;
+      background: #07090d;
+      font: 1rem/1.55 Inter, system-ui, sans-serif;
+    }
+    main {
+      position: relative;
+      isolation: isolate;
+      min-height: max(690px, 91svh);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(1200px 520px at 78% 18%, rgba(25, 211, 138, .18), transparent 55%),
+        radial-gradient(900px 480px at 12% 88%, rgba(62, 198, 255, .12), transparent 50%),
+        linear-gradient(180deg, #0b1218 0%, #07090d 100%);
+    }
+    main:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.7), transparent 78%);
+    }
+    header, section, footer, .shots { width: min(86%, 1200px); margin: auto; }
+    header {
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.04rem;
+      letter-spacing: .11em;
+      font-weight: 900;
+    }
+    .logo img { width: 36px; height: 36px; border-radius: 10px; }
+    a { color: inherit; text-underline-offset: 5px; }
+    header a {
+      font-weight: 680;
+      font-size: .95rem;
+      text-decoration: none;
+      border-bottom: 1px solid #19d38a;
+      color: #19d38a;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(280px, 1.05fr);
+      gap: 48px;
+      align-items: center;
+      padding: 18px 0 88px;
+    }
+    h1 {
+      font-size: clamp(4rem, 8vw, 7.4rem);
+      letter-spacing: -.08em;
+      line-height: .92;
+      margin: 0 0 20px -.05em;
+      font-weight: 950;
+    }
+    small {
+      font-size: .87rem;
+      font-weight: 750;
+      display: block;
+      letter-spacing: .15em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      color: #19d38a;
+    }
+    .pitch p {
+      margin: 0;
+      max-width: 460px;
+      font-size: clamp(1rem, 1.44vw, 1.25rem);
+      font-weight: 490;
+      color: #c5d0dc;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #19d38a;
+      color: #04140d;
+      text-decoration: none;
+      font-size: 1.12rem;
+      font-weight: 800;
+      box-shadow: 0 4px #0f9f68, 0 12px 20px rgba(0,0,0,.28);
+      padding: 19px 28px;
+      border-radius: 14px;
+      margin: 32px 0 16px;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cta:hover { background: #3ee0a0; }
+    .cta:active { transform: translateY(3px); box-shadow: none; }
+    .meta { font-size: .9rem; font-weight: 600; color: #9aabbb; }
+    .preview {
+      border: 1px solid #223041;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0d1117;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .preview img { display: block; width: 100%; height: auto; }
+    footer { padding: 58px 0 28px; }
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.55rem);
+      letter-spacing: -.04em;
+      margin: 0 0 28px;
+    }
+    ol {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 38px;
+      counter-reset: i;
+      margin: 0 0 38px;
+    }
+    li {
+      counter-increment: i;
+      border-top: 1px solid #243140;
+      padding: 18px 0 0;
+      color: #c5d0dc;
+    }
+    li:before {
+      content: "0" counter(i);
+      display: block;
+      font-weight: 750;
+      color: #19d38a;
+      font-size: .92rem;
+    }
+    strong { display: block; font-size: 1.24rem; margin: 10px 0 6px; color: #e8eef6; }
+    details { border-top: 1px solid #243140; padding: 18px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { max-width: 780px; font-size: 1rem; margin: 12px 0; color: #c5d0dc; }
+    .shots { padding: 18px 0 72px; }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .shot-grid figure {
+      margin: 0;
+      border: 1px solid #223041;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d1117;
+    }
+    .shot-grid img { display: block; width: 100%; height: auto; }
+    .shot-grid figcaption {
+      padding: 10px 14px 12px;
+      color: #9aabbb;
+      font-size: .9rem;
+    }
+    .note {
+      width: min(86%, 1200px);
+      margin: 0 auto 48px;
+      color: #8b9aab;
+      font-size: .9rem;
+    }
+    @media (max-width: 900px) {
+      .hero, .shot-grid, ol { grid-template-columns: 1fr; }
+      .hero { gap: 28px; padding-bottom: 48px; }
+      ol { gap: 25px; }
+    }
+    @media (max-width: 650px) {
+      header { padding: 22px 0; }
+      .logo { font-size: .8rem; gap: 7px; }
+      h1 { font-size: 18vw; }
+      .cta { width: 100%; font-size: 1rem; padding: 17px 8px; gap: 10px; margin-top: 22px; }
+      .meta { text-align: center; font-size: .8rem; }
+      footer { padding: 38px 0 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo">
+        <img src="icon.png" alt="">
+        VELA PAPER TRADING
+      </div>
+      <a href="#start">App starten</a>
+    </header>
+    <section class="hero">
+      <div class="pitch">
+        <small>Windows · Spielgeld · Live-Kurse</small>
+        <h1>VELA</h1>
+        <p>Dein Depot, deine Märkte. Handle Aktien, ETFs, Gold und Krypto mit Spielgeld, großem Chart, News und AI Trading.</p>
+        <a class="cta" id="download" href="https://github.com/62vj45hdkd-sketch/vela-paper-trading/releases/download/v1.7.0/VELA-Paper-Trading-Setup-1.7.0.exe">App herunterladen</a>
+        <div class="meta" role="status" id="status">Windows-Setup · 83,5 MB · Version 1.7.0</div>
+      </div>
+      <div class="preview">
+        <img src="screenshots/chart.png" alt="VELA Chart mit Bitcoin-Kerzen">
+      </div>
+    </section>
+  </main>
+
+  <footer id="start">
+    <h2>So startest du VELA</h2>
+    <ol>
+      <li><strong>App herunterladen</strong>Klicke auf „App herunterladen“ und warte, bis VELA-Paper-Trading-Setup gespeichert ist.</li>
+      <li><strong>Setup öffnen</strong>Öffne die Setup-Datei per Doppelklick. Windows installiert VELA Paper Trading.</li>
+      <li><strong>Loslegen</strong>Starte VELA, bestätige beim ersten Start, dass es Spielgeld ist, und wähle dein Startkapital.</li>
+    </ol>
+    <details>
+      <summary>Was brauche ich zum Handeln?</summary>
+      <p>VELA läuft unter Windows 10 oder 11. Für Live-Kurse und News brauchst du Internet. Es wird kein echtes Geld verwendet, es gibt keine echten Käufe oder Verkäufe und keine Verbindung zu einem Broker oder einer Bank.</p>
+    </details>
+    <details>
+      <summary>Wie update ich die App?</summary>
+      <p>Öffne VELA und gehe zu Einstellungen, dann Nach Updates suchen. Profile, Depot und Einstellungen bleiben erhalten. Du musst die alte Version nicht extra deinstallieren.</p>
+    </details>
+    <details>
+      <summary>Ist das echte Anlageberatung?</summary>
+      <p>Nein. VELA ist eine Simulation zum Üben. Kurse kommen von öffentlichen Quellen und können bei Aktien verzögert sein. AI Trading zeigt Muster und Hinweise, aber keine sichere Vorhersage.</p>
+    </details>
+  </footer>
+
+  <section class="shots">
+    <h2>Ein Blick in die App</h2>
+    <div class="shot-grid">
+      <figure>
+        <img src="screenshots/home.png" alt="VELA Übersicht mit Depot und Watchlist">
+        <figcaption>Übersicht mit Depot, Watchlist und Bewegungen</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/markets.png" alt="VELA Märkte mit Aktienliste">
+        <figcaption>Märkte mit Aktien, ETFs, Rohstoffen und Krypto</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/news.png" alt="VELA News mit längeren Berichten">
+        <figcaption>News in der App, mit längeren Berichten und Bildern</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/consent.png" alt="VELA Erststart mit Spielgeld-Bestätigung">
+        <figcaption>Erststart: Bestätigung, dass es sich um Spielgeld handelt</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <p class="note">Simulation mit Spielgeld. Keine Anlageberatung. App-Entwicklung: cappy.</p>
+
+  <script>
+    const download = document.getElementById("download");
+    const status = document.getElementById("status");
+    const feed = "https://github.com/62vj45hdkd-sketch/vela-paper-trading/releases/latest/download/latest.json";
+    fetch(feed).then((res) => res.ok ? res.json() : Promise.reject()).then((data) => {
+      if (data.installer) download.href = data.installer;
+      if (data.version) status.textContent = "Windows-Setup · Version " + data.version;
+    }).catch(() => {});
+  </script>
+</body>
+</html>
